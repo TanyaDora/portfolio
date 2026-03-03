@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --fg: 17 24 39;
+  --card: 255 255 255;
+  --muted: 107 114 128;
+  --border: 229 231 235;
+
+  /* Background parallax offsets (set by FancyCursor) */
+  --bgx: 0px;
+  --bgy: 0px;
+}
+
+.dark {
+  --bg: 3 7 18;
+  --fg: 229 231 235;
+  --card: 15 23 42;
+  --muted: 148 163 184;
+  --border: 30 41 59;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Premium headline feel */
+.h-title {
+  letter-spacing: -0.03em;
+}
+
+
+/* Soft glow blobs */
+.orb {
+  filter: blur(50px);
+  opacity: 0.55;
+}
+
+/* === Interactive animated background canvas === */
+/* Moves slightly with mouse via transform */
+.interactive-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.75;
+
+  transform: translate3d(var(--bgx), var(--bgy), 0);
+  transition: transform 120ms linear;
+}
+
+/* Ensure content sits above background */
+main {
+  position: relative;
+  z-index: 10;
+}
+
+/* =========================
+   Fancy cursor (mouse only)
+   ========================= */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate3d(-9999px, -9999px, 0);
+    will-change: transform;
+  }
+
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    border-radius: 9999px;
+    background: rgba(99, 102, 241, 0.95);
+    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.12);
+    transition: transform 80ms linear;
+  }
+
+  .cursor-ring {
+    width: 38px;
+    height: 38px;
+    margin-left: -19px;
+    margin-top: -19px;
+    border-radius: 9999px;
+    border: 1px solid rgba(148, 163, 184, 0.55);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(6px);
+    transition: width 140ms ease, height 140ms ease, margin 140ms ease,
+      border-color 140ms ease, transform 80ms linear;
+  }
+
+  /* Hovering buttons/links */
+  .cursor-ring[data-hover="true"] {
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    margin-top: -26px;
+    border-color: rgba(99, 102, 241, 0.55);
+  }
+
+  .cursor-dot[data-hover="true"] {
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0.12);
+  }
+
+  /* Clicking */
+  .cursor-ring[data-down="true"] {
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-color: rgba(16, 185, 129, 0.55);
+  }
+}
