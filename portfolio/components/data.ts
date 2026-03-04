@@ -137,7 +137,6 @@ export const projects: ProjectItem[] = [
     "Built modular project cards with modal views for detailed project exploration."
   ],
   tags: ["Next.js", "React", "TypeScript", "Framer Motion", "Tailwind","vercel", "Web Development", "UI/UX Design", "Interactive Design", "Frontend Development"],
-  github: "https://github.com/yourusername/portfolio-website"
 },
 {
   title: "High Performance Computing with MPI (Parallel Grid Processing)",
