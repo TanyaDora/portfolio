@@ -24,7 +24,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <a href="#home" className="font-semibold tracking-tight">
-          Tanya<span style={{ color: "rgb(var(--muted))" }}>.</span>
+          Portfolio<span style={{ color: "rgb(var(--muted))" }}>.</span>
         </a>
 
         <nav className="hidden items-center gap-1 md:flex">

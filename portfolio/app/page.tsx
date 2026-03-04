@@ -53,10 +53,11 @@ function RotatingLine({ items }: { items: string[] }) {
 export default function Page() {
   const rotating = useMemo(
     () => [
-      "LLM systems • LangGraph • Azure",
-      "Backend APIs • FastAPI • CI/CD",
-      "Applied ML • PyTorch • Production",
-      "Enterprise automation • measurable impact",
+      "Analytical • Problem-Solving • Detail-Oriented",
+      "Collaborative • Cross-Functional • Communicative",
+      "Innovative • Technology-Driven • Data-Driven",
+      "Adaptive • Agile • Continuous Learner",
+      "Scalable Thinking • Systems-Oriented • Engineering Mindset",
     ],
     []
   );
@@ -258,9 +259,6 @@ export default function Page() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm" style={{ color: "rgb(var(--muted))" }}>
             © {new Date().getFullYear()} {profile.name}
-          </p>
-          <p className="text-sm" style={{ color: "rgb(var(--muted))" }}>
-            Built with Next.js
           </p>
         </div>
       </footer>
