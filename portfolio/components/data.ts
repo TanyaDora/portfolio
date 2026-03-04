@@ -14,6 +14,7 @@ export type ProjectItem = {
   description: string;
   bullets: string[];
   tags: string[];
+  github?: string;
 };
 
 export const profile = {
@@ -21,7 +22,6 @@ export const profile = {
   title: "AI Engineer / Software Engineer",
   location: "Freiburg im Breisgau, Germany",
   email: "dora.tanya1210@gmail.com",
-  phone: "+49 1782987220",
   github: "https://github.com/TanyaDora",
   linkedin: "https://www.linkedin.com/in/tanya-dora12",
   headline: "A Software Engineer with a specialization in Artificial Intelligence.",
@@ -30,7 +30,7 @@ export const profile = {
 export const experiences: ExperienceItem[] = [
   {
     company: "Andreas STIHL AG & Co. KG",
-    role: "Master Thesis - Software Engineer",
+    role: "Master Thesis Student - AI Engineer",
     location: "Waiblingen, Germany",
     start: "Oct 2025",
     end: "Present",
@@ -80,7 +80,8 @@ export const projects: ProjectItem[] = [
       "Added prior knowledge + attention mechanisms for improved stability.",
       "Automated training + hyperparameter tuning using Optuna.",
     ],
-    tags: ["PyTorch", "Time-Series", "Mamba", "Optuna"],
+    tags: ["Python","PyTorch", "Time-Series", "Mamba", "Optuna", "Transformers", "Deep Learning", "Attention Mechanisms", "Embeddings"],
+    github: "https://github.com/TanyaDora/Mamba_PriorKnowledge-timeseries",
   },
   {
     title: "Reinforcement Learning using Kolmogorov-Arnold Networks",
@@ -91,44 +92,148 @@ export const projects: ProjectItem[] = [
       "Improved generalization vs standard LSTM in ADRQN settings.",
       "Benchmarked DQN, ADRQN, and PPO pipelines.",
     ],
-    tags: ["Reinforcement Learning", "PyTorch", "KAN", "PPO", "DQN"],
+    tags: ["Reinforcement Learning", "KAN", "MLP", "PPO", "DQN", "ADRQN", "Gymnasium", "LSTM"],
+    github: "https://github.com/TanyaDora/KAN_Based_LSTM",
   },
   {
     title: "AutoML Pipeline for Image Classification",
-    when: "Jul 2024 – Aug 2024",
     description: "Reusable AutoML training pipeline with model selection and tuning.",
     bullets: [
       "Automated preprocessing, augmentation, training, and evaluation.",
       "Bayesian optimization + DARTS for architecture selection.",
       "Improved accuracy up to 0.87 across datasets.",
     ],
-    tags: ["AutoML", "Computer Vision", "DARTS", "Bayesian Optimization"],
+    tags: ["AutoML", "Computer Vision", "DARTS", "Bayesian Optimization","PyTorch", "Image Classification", "Data Augmentation"],
+    github: "https://github.com/TanyaDora/AutoML-for-Vision-Datasets",
   },
   {
-    title: "Insurance Cost Prediction (Microsoft KSI)",
-    when: "Jul 2020",
+    title: "Microsoft (KSI)- Insurance Cost Prediction",
     description: "Classical ML pipeline comparing baseline and ensemble approaches.",
     bullets: [
       "Built models with scikit-learn (RF, Linear Regression, PCA).",
       "Best performance: R² 0.88 with Random Forest.",
     ],
-    tags: ["scikit-learn", "Pandas", "ML"],
+    tags: ["Python","scikit-learn", "Pandas", "Machine Learning", "Numpy", "Data Preprocessing", "Feature Engineering", "Ensemble Methods"],
   },
+  {
+  title: "Rockwell Automation - Internship",
+  description: "System Development and Integration",
+  bullets: [
+    "Worked with SCADA systems for real-time industrial monitoring and data visualization.",
+    "Configured software components and system interfaces to integrate backend data sources.",
+    "Supported deployment, system integration, and testing within an industrial software environment.",
+    "Gained exposure to industrial automation workflows and production monitoring systems."
+  ],
+  tags: ["SCADA", "FactoryTalk View Studio", "System Integration", "Industrial Automation", "Data Visualization", "Software Configuration", "System Testing"],
+  },
+  {
+  title: "Interactive AI Engineer Portfolio Website",
+  description:
+    "A modern interactive portfolio website showcasing projects, experience, and technical skills with smooth animations and dynamic UI.",
+  bullets: [
+    "Designed and developed a responsive portfolio using Next.js and React.",
+    "Implemented animated UI interactions using Framer Motion.",
+    "Created an interactive particle-based background and custom cursor effects.",
+    "Built modular project cards with modal views for detailed project exploration."
+  ],
+  tags: ["Next.js", "React", "TypeScript", "Framer Motion", "Tailwind","vercel", "Web Development", "UI/UX Design", "Interactive Design", "Frontend Development"],
+  github: "https://github.com/yourusername/portfolio-website"
+},
+{
+  title: "High Performance Computing with MPI (Parallel Grid Processing)",
+  description:
+    "Parallel computing project implementing a 2D Cartesian process topology using MPI with performance benchmarking and scaling analysis.",
+  bullets: [
+    "Implemented distributed computation using MPI with a 2D Cartesian grid topology.",
+    "Developed neighbor communication and collective operations across processes.",
+    "Analyzed parallel performance and scaling behavior across multiple process counts.",
+    "Automated experiment logging and visualized speedup and runtime metrics."
+  ],
+  tags: ["High Performance Computing", "MPI", "Parallel Computing", "Python", "Distributed Systems", "Performance Analysis", "Scaling Analysis", "Data Visualization"],
+  github: "https://github.com/TanyaDora/High_Performance_Computing"
+}
+
 ];
 
 export const skills = {
-  programming: ["Python", "C", "C++", "SQL", "Dart"],
+  programming: [
+    "Python",
+    "C",
+    "C++",
+    "SQL",
+    "Dart",
+    "JavaScript",
+    "TypeScript",
+    "Bash",
+    "Git",
+    "Java",
+  ],
+
   ai: [
     "PyTorch",
     "Scikit-learn",
     "Deep Learning",
     "Generative AI",
-    "LLMs",
+    "Large Language Models",
     "Transformers",
     "Reinforcement Learning",
     "Computer Vision",
-    "Time-Series",
+    "Time-Series Forecasting",
+    "AutoML"
   ],
-  llm: ["LangGraph", "Prompt Engineering", "Multi-Agent Systems", "RAG"],
-  cloud: ["Microsoft Azure", "CI/CD", "Docker", "FastAPI", "REST APIs", "ServiceNow"],
+
+  llm: [
+    "LangGraph",
+    "LangChain",
+    "Prompt Engineering",
+    "Retrieval-Augmented Generation (RAG)",
+    "Multi-Agent Systems",
+    "LLM Application Development",
+  ],
+
+  backend: [
+    "FastAPI",
+    "REST APIs",
+    "Microservices",
+    "API Integration",
+    "System Design",
+    "Scalable Architectures",
+    "Production Debugging"
+  ],
+
+  cloud: [
+    "Microsoft Azure",
+    "CI/CD Pipelines",
+    "Azure DevOps",
+    "Docker",
+    "Linux",
+    "ServiceNow",
+    "Cloud Application Deployment"
+  ],
+
+  data: [
+    "Pandas",
+    "NumPy",
+    "Optuna",
+    "Bayesian Optimization",
+    "ML Pipelines",
+    "PostgreSQL",
+    "JSON",
+    "Database Design"
+  ],
+
+  web: [
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Framer Motion",
+    "Vercel"
+  ],
+
+  mobile: [
+    "Flutter",
+    "Android",
+    "iOS",
+    "Firebase"
+  ]
 };

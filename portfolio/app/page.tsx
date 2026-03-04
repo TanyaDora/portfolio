@@ -209,13 +209,21 @@ export default function Page() {
       </Section>
 
       {/* SKILLS */}
-      <Section id="skills" title="Skills" subtitle="Tooling and tech I use frequently.">
-        <div className="grid gap-4 md:grid-cols-2">
+      <Section
+        id="skills"
+        title="Skills"
+        subtitle="Technologies and tools I work with across AI systems, backend engineering, and cloud deployments."
+      >
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
             { title: "Programming", items: skills.programming },
-            { title: "Machine Learning & AI", items: skills.ai },
-            { title: "LLM & GenAI", items: skills.llm },
-            { title: "Cloud & MLOps", items: skills.cloud },
+            { title: "AI & Machine Learning", items: skills.ai },
+            { title: "LLM & GenAI Systems", items: skills.llm },
+            { title: "Backend Engineering", items: skills.backend },
+            { title: "Cloud & DevOps", items: skills.cloud },
+            { title: "Data & ML Tooling", items: skills.data },
+            { title: "Web Development", items: skills.web },
+            { title: "Mobile Development", items: skills.mobile },
           ].map((g) => (
             <div
               key={g.title}
@@ -226,6 +234,7 @@ export default function Page() {
               }}
             >
               <h3 className="text-base font-semibold">{g.title}</h3>
+
               <div className="mt-4 flex flex-wrap gap-2">
                 {g.items.map((s) => (
                   <Chip key={s} label={s} />

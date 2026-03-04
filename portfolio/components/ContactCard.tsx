@@ -50,17 +50,9 @@ export default function ContactCard() {
     >
       <div className="grid gap-3">
         <CopyRow label="Email" value={profile.email} />
-        <CopyRow label="Phone" value={profile.phone} />
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <a
-          className="rounded-2xl border px-4 py-2 text-sm transition hover:scale-[1.02]"
-          style={{ borderColor: "rgb(var(--border))" }}
-          href={`mailto:${profile.email}`}
-        >
-          Email me
-        </a>
         <a
           className="rounded-2xl border px-4 py-2 text-sm transition hover:scale-[1.02]"
           style={{ borderColor: "rgb(var(--border))" }}
