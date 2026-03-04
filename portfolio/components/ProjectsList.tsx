@@ -2,41 +2,14 @@
 
 import { projects } from "@/components/data";
 import { motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import ProjectModal from "@/components/ProjectModal";
 
-function getAllTags() {
-  const s = new Set<string>();
-  projects.forEach((p) => p.tags.forEach((t) => s.add(t)));
-  return ["All", ...Array.from(s).sort((a, b) => a.localeCompare(b))];
-}
-
 export default function ProjectsList() {
-  const [q, setQ] = useState("");
-  const [tag, setTag] = useState("All");
-
   const [open, setOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const tags = useMemo(() => getAllTags(), []);
-
-  const filtered = useMemo(() => {
-    const query = q.trim().toLowerCase();
-    return projects.filter((p) => {
-      const matchesQuery =
-        !query ||
-        p.title.toLowerCase().includes(query) ||
-        p.description.toLowerCase().includes(query) ||
-        p.bullets.some((b) => b.toLowerCase().includes(query)) ||
-        p.tags.some((t) => t.toLowerCase().includes(query));
-
-      const matchesTag = tag === "All" || p.tags.includes(tag);
-      return matchesQuery && matchesTag;
-    });
-  }, [q, tag]);
-
-  const selectedProject =
-    selectedIndex === null ? null : filtered[selectedIndex] ?? null;
+  const selectedProject = selectedIndex === null ? null : projects[selectedIndex] ?? null;
 
   function openProject(i: number) {
     setSelectedIndex(i);
@@ -50,37 +23,8 @@ export default function ProjectsList() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Search projects (e.g., PyTorch, RL, Azure)…"
-          className="w-full rounded-2xl border px-4 py-2 text-sm outline-none"
-          style={{
-            borderColor: "rgb(var(--border))",
-            background: "rgb(var(--card))",
-          }}
-        />
-
-        <select
-          value={tag}
-          onChange={(e) => setTag(e.target.value)}
-          className="rounded-2xl border px-4 py-2 text-sm"
-          style={{
-            borderColor: "rgb(var(--border))",
-            background: "rgb(var(--card))",
-          }}
-        >
-          {tags.map((t) => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
-        </select>
-      </div>
-
       <div className="grid gap-4 md:grid-cols-2">
-        {filtered.map((p, idx) => (
+        {projects.map((p, idx) => (
           <motion.button
             key={p.title}
             type="button"
@@ -98,10 +42,7 @@ export default function ProjectsList() {
             <div>
               <h3 className="text-base font-semibold">{p.title}</h3>
               {p.when ? (
-                <p
-                  className="mt-1 text-xs"
-                  style={{ color: "rgb(var(--muted))" }}
-                >
+                <p className="mt-1 text-xs" style={{ color: "rgb(var(--muted))" }}>
                   {p.when}
                 </p>
               ) : null}
@@ -137,12 +78,6 @@ export default function ProjectsList() {
           </motion.button>
         ))}
       </div>
-
-      {filtered.length === 0 ? (
-        <p className="mt-6 text-sm" style={{ color: "rgb(var(--muted))" }}>
-          No projects match your search.
-        </p>
-      ) : null}
 
       <ProjectModal open={open} project={selectedProject} onClose={closeProject} />
     </div>

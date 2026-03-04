@@ -32,7 +32,7 @@ function RotatingLine({ items }: { items: string[] }) {
   }, [items.length]);
 
   return (
-    <div className="mt-4 h-[28px] overflow-hidden">
+    <div className="mt-5 h-[26px] overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.p
           key={items[i]}
@@ -40,7 +40,7 @@ function RotatingLine({ items }: { items: string[] }) {
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -8, filter: "blur(2px)" }}
           transition={{ duration: 0.35 }}
-          className="text-sm sm:text-base"
+          className="text-sm tracking-wide"
           style={{ color: "rgb(var(--muted))" }}
         >
           {items[i]}
@@ -53,10 +53,10 @@ function RotatingLine({ items }: { items: string[] }) {
 export default function Page() {
   const rotating = useMemo(
     () => [
-      "Multi-agent LLM workflows • LangGraph • Azure",
+      "LLM systems • LangGraph • Azure",
       "Backend APIs • FastAPI • CI/CD",
-      "Applied ML • PyTorch • Production systems",
-      "Automation & tooling • Enterprise delivery",
+      "Applied ML • PyTorch • Production",
+      "Enterprise automation • measurable impact",
     ],
     []
   );
@@ -67,91 +67,105 @@ export default function Page() {
       <FancyCursor />
       <Navbar />
 
-      {/* HERO */}
-      <section className="relative overflow-hidden">
+      {/* HOME / HERO (full screen) */}
+      <section id="home" className="relative">
+        {/* Full viewport so About starts after scroll */}
         <div
-          className="pointer-events-none absolute -top-10 left-10 h-56 w-56 rounded-full orb"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 30%, rgba(99,102,241,0.75), transparent 60%)",
-          }}
-        />
-        <div
-          className="pointer-events-none absolute top-24 right-10 h-64 w-64 rounded-full orb"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 30%, rgba(16,185,129,0.6), transparent 60%)",
-          }}
-        />
+          id="hero"
+          className="relative mx-auto flex min-h-[100svh] max-w-6xl items-center justify-center px-4 pt-12"
+        >
+          <div className="mx-auto max-w-4xl text-center">
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="text-xs tracking-[0.35em] uppercase"
+              style={{ color: "rgb(var(--muted))" }}
+            >
+              Hi, I’m
+            </motion.p>
 
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          <div className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
-            {/* Left */}
-            <div>
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-sm"
-                style={{ color: "rgb(var(--muted))" }}
-              >
-                Hi, I'm
-              </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.05 }}
+              className="mt-5 text-6xl font-semibold h-title sm:text-7xl md:text-8xl"
+              style={{ letterSpacing: "0.02em" }}
+            >
+              {profile.name.toUpperCase()}
+            </motion.h1>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.05 }}
-                className="mt-3 text-4xl font-semibold h-title sm:text-6xl"
-              >
-                {profile.name}
-              </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.12 }}
+              className="mt-6 text-sm sm:text-base"
+              style={{
+                color: "rgb(var(--muted))",
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+              }}
+            >
+              {profile.title}
+            </motion.p>
 
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="mt-4 max-w-2xl text-base sm:text-lg"
-                style={{ color: "rgb(var(--muted))" }}
-              >
-                {profile.headline}
-              </motion.p>
+            <RotatingLine items={rotating} />
 
-              {/* Rotating line */}
-              <RotatingLine items={rotating} />
-            </div>
-
-            {/* Right: photo */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mx-auto md:mx-0 flex flex-col items-center"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mt-10 flex flex-wrap justify-center gap-3"
             >
-              <div className="relative h-72 w-72 sm:h-80 sm:w-80">
-                <Image
-                  src="/profile.jpg"
-                  alt={`${profile.name} profile photo`}
-                  fill
-                  priority
-                  className="object-cover object-top rounded-2xl"
-                />
-              </div>
-
-              <p className="mt-4 text-sm" style={{ color: "rgb(var(--muted))" }}>
-                {profile.title}
-              </p>
             </motion.div>
+
+            {/* Scroll hint */}
+            <motion.a
+              href="#about"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7, duration: 0.4 }}
+              className="mt-12 inline-flex items-center gap-2 text-xs tracking-[0.25em] uppercase"
+              style={{ color: "rgb(var(--muted))" }}
+            >
+              Scroll
+              <span className="inline-block animate-bounce">↓</span>
+            </motion.a>
           </div>
         </div>
       </section>
 
-      {/* ABOUT */}
+      {/* ABOUT (now below fold) */}
       <Section
         id="about"
         title="About"
-        subtitle="A quick overview of what I build and how I work."
+        subtitle="Analytical | Curious | Innovation-driven | Systems Thinker | AI-focused"
       >
+        <div className="grid gap-6 md:grid-cols-[320px_1fr] md:items-stretch">
+        {/* Left: Profile card */}
+        <div
+          className="rounded-2xl border p-5"
+          style={{
+            borderColor: "rgb(var(--border))",
+            background: "rgb(var(--card))",
+          }}
+        >
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
+            <Image
+              src="/profile.jpg"
+              alt={`${profile.name} photo`}
+              fill
+              sizes="(max-width: 768px) 100vw, 320px"
+              className="object-cover object-top"
+              priority={false}
+            />
+          </div>
+
+          <div className="mt-5 space-y-3 text-sm" style={{ color: "rgb(var(--muted))" }}>
+          </div>
+        </div>
+
+        {/* Right: About bullets */}
         <div
           className="rounded-2xl border p-6 sm:p-8"
           style={{
@@ -159,12 +173,25 @@ export default function Page() {
             background: "rgb(var(--card))",
           }}
         >
-          <p className="leading-relaxed" style={{ color: "rgb(var(--muted))" }}>
-            I build production-grade AI and backend systems — from LLM workflow automation to
-            reliable APIs, pipelines, and deployments. I enjoy turning research ideas into
-            scalable, maintainable products with measurable impact.
-          </p>
+          <h3 className="text-base font-semibold">Problem Solver with a Curiosity for "What’s Next."</h3>
+
+          <ul
+            className="mt-5 space-y-3 text-sm sm:text-base"
+            style={{ color: "rgb(var(--muted))" }}
+          >
+            <li>
+              • I am a <strong>Software Engineer</strong> specializing in <strong>Artificial Intelligence</strong> with over 4 years of enterprise experience building real-world systems. From the R&D at <strong>Samsung</strong> to the industrial-scale engineering at <strong>STIHL</strong>, I’ve focused on bridging the gap between complex backend architectures and cutting-edge AI.
+            </li>
+            <li>
+              • I build production-grade software across the full lifecycle from scalable <strong>APIs</strong> and <strong>LLM-based multi-agent systems</strong> to <strong>cloud CI/CD pipelines</strong>—focusing on reliability, maintainability, and measurable business impact.
+            </li>
+            <li>
+              • I enjoy complex technical challenges. If it involves high-scale architecture or the next frontier of Generative AI, I’m probably already thinking about how to make it better.
+            </li>
+          </ul>
         </div>
+        
+      </div>
       </Section>
 
       {/* EXPERIENCE */}
@@ -177,7 +204,7 @@ export default function Page() {
       </Section>
 
       {/* PROJECTS */}
-      <Section id="projects" title="Projects" subtitle="Search and filter by topic.">
+      <Section id="projects" title="Projects" subtitle="Build and Research Highlights">
         <ProjectsList />
       </Section>
 
@@ -224,7 +251,7 @@ export default function Page() {
             © {new Date().getFullYear()} {profile.name}
           </p>
           <p className="text-sm" style={{ color: "rgb(var(--muted))" }}>
-            Built with Next.js, Tailwind, Framer Motion
+            Built with Next.js
           </p>
         </div>
       </footer>

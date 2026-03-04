@@ -3,6 +3,7 @@
 import { useActiveSection } from "@/components/useActiveSection";
 
 const links = [
+  { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
@@ -14,19 +15,19 @@ export default function Navbar() {
   const active = useActiveSection(links.map((l) => l.id));
 
   return (
-    <div
+    <header
       className="sticky top-0 z-50 border-b backdrop-blur"
       style={{
         borderColor: "rgb(var(--border))",
         background: "rgba(var(--bg), 0.75)",
       }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <a href="#" className="font-semibold tracking-tight">
-          Portfolio
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <a href="#home" className="font-semibold tracking-tight">
+          Tanya<span style={{ color: "rgb(var(--muted))" }}>.</span>
         </a>
 
-        <nav className="hidden items-center gap-2 md:flex">
+        <nav className="hidden items-center gap-1 md:flex">
           {links.map((l) => {
             const isActive = active === l.id;
             return (
@@ -48,9 +49,9 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* right side reserved for spacing */}
+        {/* keep right side spacing consistent */}
         <div className="w-[44px]" />
       </div>
-    </div>
+    </header>
   );
 }

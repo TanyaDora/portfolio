@@ -30,30 +30,29 @@ export const profile = {
 export const experiences: ExperienceItem[] = [
   {
     company: "Andreas STIHL AG & Co. KG",
-    role: "Software Engineer — Thesis",
+    role: "Master Thesis - Software Engineer",
     location: "Waiblingen, Germany",
     start: "Oct 2025",
     end: "Present",
     bullets: [
-      "Designed and deployed a modular multi-agent LLM architecture using Azure AI Foundry and LangGraph for enterprise IT workflows.",
-      "Built LLM-based classification and automated feedback with structured benchmarking (Accuracy, F1, MCC).",
-      "Integrated ServiceNow and Azure DevOps APIs for ticket classification, completeness scoring, and workflow automation.",
-      "Implemented backend services, REST APIs, and CI/CD pipelines for secure Azure deployment and monitoring.",
+      "Designed and deployed a modular multi-agent LLM architecture using Azure AI and LangGraph for enterprise IT workflows.",
+      "Built an end-to-end AI pipeline integrating ServiceNow and Azure DevOps for automated ticket classification and workflow automation.",
+      "Developed scalable backend services and CI/CD pipelines for production deployment in Azure.",
     ],
-    tags: ["LLMs", "LangGraph", "Azure", "FastAPI", "ServiceNow", "CI/CD"],
+    tags: ["Python","LLMs", "LangGraph", "Azure", "FastAPI", "ServiceNow", "CI/CD", "Pytorch", "Rest APIs", "Azure DevOps", "Prompt Engineering"],
   },
   {
     company: "Andreas STIHL AG & Co. KG",
-    role: "Software Engineer",
+    role: "Working Student - Software Engineer",
     location: "Waiblingen, Germany",
     start: "Apr 2023",
     end: "Mar 2025",
     bullets: [
-      "Developed enterprise mobile and backend tools to automate supplier audit workflows.",
-      "Built backend integrations and data processing logic using Python to support audit validation and reporting.",
+      "Developed  a prototype for enterprise mobile and backend tools to automate supplier audit workflows.",
+      "Built backend integrations and processing pipelines for automated validation and reporting.",
       "Improved software quality via audits and compliance with enterprise engineering standards.",
     ],
-    tags: ["Python", "Backend", "Enterprise", "Flutter"],
+    tags: ["Python","Flutter", "Mobile Application Development", "Software Quality", "Dart" , "Firebase", "Backend Development" , "Enterprise Software", "Git", "CI/CD"],
   },
   {
     company: "Samsung Electronics",
@@ -63,10 +62,11 @@ export const experiences: ExperienceItem[] = [
     end: "Feb 2023",
     bullets: [
       "Designed and deployed Python automation tooling reducing Android testing time by 70%.",
-      "Owned full SDLC for automation tools used across engineering teams.",
-      "Debugged and resolved system-level issues improving OS stability and reliability.",
+      "Owned the full lifecycle of internal automation tools from design to deployment.",
+      "Debugged system-level software issues improving stability across production environments.",
+      "Conducted technical research, idea generation, and documentation in an R&D environment",
     ],
-    tags: ["Python", "C/C++", "Android", "Linux", "Automation"],
+    tags: ["Python", "C/C++", "Android", "Linux", "Automation", "SQL", "ADB Shell Scripting", "System Debugging", "Data Engineering"],
   },
 ];
 
